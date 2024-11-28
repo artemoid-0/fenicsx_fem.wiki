@@ -155,7 +155,32 @@ def solve_problem(a, L, bcs):
 
 Програма також надає можливість візуалізувати результати обчислень у вигляді графічного зображення регіонів матеріалу і розподілу температури. Результат кожного експерименту зберігається разом з іншими файлами.
 
-# Результати:
-Відповідно до отриманих в результуючому файлі даних, можна стверджувати, що ефективність паралелізації при вирішенні цієї задачі склала 95.9% при обчисленні 256 експериментів на кластері із загальною потужністю у 16 процесорних ядер.
+![1111](https://github.com/user-attachments/assets/5ab76ab0-ba5c-4852-bd63-db1956020930)
 
+_рис.1 - Візуалізація конфігурацій композиційного матеріалу із різним відсотком заповнення_
+
+![2222](https://github.com/user-attachments/assets/e1264bb8-bcc4-4c95-bff8-4f5f638e47bc)
+
+_рис.2 - Візуалізація розподілу температури для конфігурацій із відсотковим відношенням матеріалів: (3%, 12.5%, 37.5%, 75%)_
+
+
+# Результати:
+В процесі паралельного виконання множини задач виділеними процессами, кожен із них вимірював часові витрати на виконання своїх задач. Загальна складність задачі обчислювалася як сума часових витрат на виконання всіх поставлених задач (проведених експериментів). Крім того, проводився спільний замір часу виконання всієї програми, від моменту видачі задач пулу процесів до моменту готовності результатів всіх розподілених задач. Ефективність паралелізації обчислювального процесу визначалась як:
+
+$$
+E_p = \frac{T_1}{p \cdot T_p}
+$$
+
+Тут $T_1$ - час виконання задачі на одному процессорі (відповідає загальній складності задачі), $p$ - кількість використаних процесів, $T_p$ - час виконання задачі із використанням багатопроцессорності із комунікацією через MPI.
+
+Відповідно до отриманих в результуючому файлі даних, ефективність паралелізації при вирішенні цієї задачі склала 95.9% при обчисленні 256 експериментів для моделей кубічної структури розмірами 20x20x20 на кластері із загальною потужністю у 16 процесорних ядер.
+
+# Література
+1. [Open MPI documentation. (11.2024)](https://www.open-mpi.org/doc/)
+2. [Fenics documentation. (11.2024)](https://fenicsproject.org/documentation/)
+3. Jaworski N., Lobyr M., Matviykiv O., Farmaga I., Marikutsa U. Synthesis of effective thermal characteristics of anodic alumina by the microlevel cellular composite materials model // Microtechnology and thermal problems in electronics, MICROTHERM 2017: official proceedings of international conference, June 27 –29 2017, Lodz, Poland. – 2017. – P.26–28..
+4. Jaworski N. Thermal Analysis Methods for Design of Composite Materials with Complex Structure / N. Jaworski, I. Farmaga, O. Matviykiv, M. Lobur, P. Spiewak, L. Ciupinski, K. Kurzydlowski // ECS Transactions. – 2014. – Vol. 59. – No. 1. – P. 513-523.
+5. Jaworski N. Research of composite materials optimal design task based on numerical simulation / N. Jaworski, I. Farmaga, M. Lobur, P. Spiewak // Proc. of the 8-th Int. Scientific and Technical Conference "Computer Sciences and Information Technologies (CSIT'2013)". – Lviv (Ukraine), 2013. – P. 46-48.
+6. Smith, J. High-Performance Computing in Materials Science. Journal of Computational Materials, 2020.
+7. Finite Element Method in Heat Transfer Analysis. Engineering Computation, 2019.
 
