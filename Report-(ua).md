@@ -50,19 +50,19 @@ my_experiments = list(range(start_idx, end_idx))
 ## Генерація структури
 Для створення конфігурації було прийнято, що кожен зі згенерованих скінченних елементів може набути різного значення теплопровідності, що в подальшому відноситиме його до окремого матеріалу.
 ```python
-    cells_1, cells_2 = [], []
-    for cell_index in range(c2v.num_nodes):
-        if np.random.rand() < ratio:  		# Material 1 with probability of "ratio"
-            cells_1.append(cell_index)
-        else:  					# Material 2 in other cases
-            cells_2.append(cell_index)
+cells_1, cells_2 = [], []
+for cell_index in range(c2v.num_nodes):
+    if np.random.rand() < ratio:  		# Material 1 with probability of "ratio"
+        cells_1.append(cell_index)
+    else:  					# Material 2 in other cases
+        cells_2.append(cell_index)
 
-    cells_1 = np.array(cells_1, dtype=np.int32)
-    cells_2 = np.array(cells_2, dtype=np.int32)
+cells_1 = np.array(cells_1, dtype=np.int32)
+cells_2 = np.array(cells_2, dtype=np.int32)
 
-    # Filling thermal conductivity function
-    kappa.x.array[cells_1] = kappa1
-    kappa.x.array[cells_2] = kappa2
+# Filling thermal conductivity function
+kappa.x.array[cells_1] = kappa1
+kappa.x.array[cells_2] = kappa2
 ```
 
 ## Формування рівнянь
