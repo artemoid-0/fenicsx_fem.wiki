@@ -68,13 +68,13 @@ kappa.x.array[cells_2] = kappa2
 ## Формування рівнянь
 Першим кроком у формуванні задачі є визначення граничних умов. В даній реалізації програми можливе використання граничних умов Діріхле, Неймана і Робіна. В якості регіонів застосування умов використовуються грані згенерованого куба, попередньо пронумеровані:
 ```python
-    boundary_conditions = [
-        BoundaryCondition("Dirichlet", marker=1, value=t1, V=V, u=u, v=v),
-        BoundaryCondition("Dirichlet", marker=2, value=t2, V=V, u=u, v=v),
-        BoundaryCondition("Neumann", marker=3, value=g1, V=V, u=u, v=v),
-        BoundaryCondition("Neumann", marker=6, value=g2, V=V, u=u, v=v),
-        BoundaryCondition("Robin", marker=6, value=(r, s), V=V, u=u, v=v),
-    ]
+boundary_conditions = [
+    BoundaryCondition("Dirichlet", marker=1, value=t1, V=V, u=u, v=v),
+    BoundaryCondition("Dirichlet", marker=2, value=t2, V=V, u=u, v=v),
+    BoundaryCondition("Neumann", marker=3, value=g1, V=V, u=u, v=v),
+    BoundaryCondition("Neumann", marker=6, value=g2, V=V, u=u, v=v),
+    BoundaryCondition("Robin", marker=6, value=(r, s), V=V, u=u, v=v),
+]
 ```
 
 Далі формується варіаційна форма задачі теплопровідності:
@@ -87,15 +87,15 @@ $$
 -\kappa \nabla u \cdot \nabla v \, d\Omega = \int_{\Omega} f v \, d\Omega
 $$
 
-Після цього до варіаційної форми застосовуються визначені раніше граичні умови:
+Після цього до варіаційної форми застосовуються визначені раніше граничні умови:
 ```python
-    # Separately collect Dirichlet boundary conditions
-    bcs = [bc.bc for bc in boundary_conditions if bc.type == "Dirichlet"]
+# Separately collect Dirichlet boundary conditions
+bcs = [bc.bc for bc in boundary_conditions if bc.type == "Dirichlet"]
 
-    # Apply other boundary conditions to the variational form
-    for bc in boundary_conditions:
-        if bc.type != "Dirichlet":
-            bc.apply(F)
+# Apply other boundary conditions to the variational form
+for bc in boundary_conditions:
+    if bc.type != "Dirichlet":
+        bc.apply(F)
 ```
 
 Тут граничні умови Діріхле відокремлюються від інших і будуть застосовані вже при вирішенні математичної задачі, адже їх застосування предбачено інструментами бібліотеки fenicsx. Математична основа умов Діріхле:
@@ -171,7 +171,7 @@ $$
 E_p = \frac{T_1}{p \cdot T_p}
 $$
 
-Тут $T_1$ - час виконання задачі на одному процессорі (відповідає загальній складності задачі), $p$ - кількість використаних процесів, $T_p$ - час виконання задачі із використанням багатопроцессорності із комунікацією через MPI.
+Тут $T_1$ - час виконання задачі на одному процессорі (відповідає загальній складності задачі), $p$ - кількість використаних процесів, $T_p$ - час виконання задачі із використанням багатопроцесорності із комунікацією через MPI.
 
 Відповідно до отриманих в результуючому файлі даних, ефективність паралелізації при вирішенні цієї задачі склала 95.9% при обчисленні 256 експериментів для моделей кубічної структури розмірами 20x20x20 на кластері із загальною потужністю у 16 процесорних ядер.
 
